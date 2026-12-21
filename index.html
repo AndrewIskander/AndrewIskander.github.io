@@ -33,9 +33,8 @@ button{font:inherit;color:inherit}
 .skip{position:fixed;left:12px;top:-60px;z-index:300;background:var(--accent);color:#0b0b0c;padding:10px 16px;border-radius:8px;font-weight:600;transition:top .2s}
 .skip:focus{top:12px}
 
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background-image:radial-gradient(circle,rgba(236,235,231,.17) 1px,transparent 1.5px);background-size:28px 28px;
-  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 85%);mask-image:radial-gradient(ellipse 90% 80% at 50% 30%,#000 30%,transparent 85%)}
+#field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;
+  -webkit-mask-image:radial-gradient(ellipse 95% 85% at 50% 35%,#000 35%,transparent 90%);mask-image:radial-gradient(ellipse 95% 85% at 50% 35%,#000 35%,transparent 90%)}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
@@ -61,6 +60,13 @@ nav.scrolled{background:rgba(11,11,12,.72);backdrop-filter:blur(14px);border-col
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:var(--nav)}
 nav .logo{font-size:1.25rem;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
 nav .logo b{color:var(--accent)}
+.brand{display:flex;align-items:center;gap:18px;min-width:0}
+.clock{display:flex;align-items:center;gap:10px;padding-left:18px;border-left:1px solid var(--line);font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;line-height:1.35}
+.clock .t{color:var(--text);font-variant-numeric:tabular-nums}
+.clock .t i{font-style:normal;animation:blink 1s steps(1) infinite}
+.clock .d{display:flex;flex-direction:column}
+@media (max-width:1100px){.clock .city{display:none}}
+@media (max-width:520px){.clock .d{display:none}.brand{gap:12px}.clock{padding-left:12px}}
 nav ul{list-style:none;display:flex;gap:6px}
 nav ul a{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:99px;color:var(--muted);transition:color .3s,background .3s;display:block}
 nav ul a:hover,nav ul a.active{color:var(--text);background:#1b1b1e}
@@ -77,13 +83,26 @@ main{min-height:100vh;outline:none}
 .hero .glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,91,58,.16),transparent 60%);top:-20vmax;right:-15vmax;filter:blur(20px);pointer-events:none}
 .hero .wrap{position:relative}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;margin-bottom:36px}
-.hero-top .avatar{position:absolute;right:0;top:64px}
+.hero-top .lamp{position:absolute;right:0;top:64px}
 .status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:8px 16px 8px 12px}
 .status i{width:8px;height:8px;border-radius:50%;background:#3ddc84;animation:ping 2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}70%,100%{box-shadow:0 0 0 10px rgba(61,220,132,0)}}
-.avatar{width:230px;height:230px;border-radius:50%;overflow:hidden;border:1px solid var(--line);flex-shrink:0;filter:grayscale(1);transition:filter .6s}
-.avatar:hover{filter:grayscale(0)}
-.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar{width:230px;height:230px;border-radius:50%;overflow:hidden;border:1px solid var(--line);flex-shrink:0;position:relative;transition:box-shadow .7s var(--ease),border-color .7s}
+.avatar img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.22) contrast(1.1);transition:filter .7s var(--ease)}
+.lamp{position:relative;display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.lamp.lit .avatar{border-color:rgba(255,200,140,.45);box-shadow:0 0 60px 6px rgba(255,170,90,.28),0 0 140px 30px rgba(255,91,58,.12)}
+.lamp.lit .avatar img{filter:none}
+.lamp.flicker .avatar img{animation:flick .45s steps(1)}
+@keyframes flick{0%{filter:brightness(.9)}20%{filter:brightness(.25)}40%{filter:brightness(1)}55%{filter:brightness(.4)}70%,100%{filter:none}}
+.cord{position:relative;width:40px;height:120px;margin-top:-2px;touch-action:none;user-select:none;-webkit-user-select:none}
+.cord svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.cord path{stroke:#6b6a66;stroke-width:1.6;fill:none}
+.cord .knob{position:absolute;left:50%;top:0;width:22px;height:34px;margin-left:-11px;border:0;background:none;padding:0;cursor:grab;transform:translateY(var(--y,96px))}
+.cord .knob:active{cursor:grabbing}
+.cord .knob::before{content:"";position:absolute;inset:4px 5px 0;border-radius:6px 6px 9px 9px;background:linear-gradient(180deg,#2a2a2e,#141416);border:1px solid #3a3a3f;transition:border-color .4s,box-shadow .4s}
+.lamp.lit .cord .knob::before{border-color:var(--accent);box-shadow:0 0 14px rgba(255,91,58,.55)}
+.cord .hint{position:absolute;top:calc(var(--y,96px) + 44px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);opacity:.8;transition:opacity .4s;pointer-events:none}
+.lamp.lit .cord .hint,.lamp.used .cord .hint{opacity:0}
 h1.name{font-size:clamp(3.4rem,13vw,11.5rem);line-height:.88;font-weight:800;letter-spacing:-.045em}
 h1.name .line{display:block;overflow:hidden}
 h1.name .line span{display:inline-block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
@@ -257,8 +276,9 @@ footer a:hover{color:var(--text)}
   .projects{grid-template-columns:1fr}
   .project:nth-child(even){margin-top:0}
   .hero-top{flex-direction:column-reverse;align-items:flex-start}
-  .hero-top .avatar{position:static}
+  .hero-top .lamp{position:static;flex-direction:row;align-items:flex-start;gap:6px}
   .avatar{width:150px;height:150px}
+  .cord{height:130px;margin-top:40px}
   .hero-bottom{grid-template-columns:1fr}
   .detail-meta{grid-template-columns:1fr 1fr}
   .p-go{opacity:1;transform:none}
@@ -273,6 +293,7 @@ footer a:hover{color:var(--text)}
 </style>
 </head>
 <body>
+<canvas id="field" aria-hidden="true"></canvas>
 <a href="#main" class="skip" id="skip">Skip to content</a>
 <div class="loader" aria-hidden="true"><span>andrew<b>/</b>iskander — <b id="count">0</b>%</span></div>
 <div class="wipe" aria-hidden="true"><span id="wipeLabel"></span></div>
@@ -283,7 +304,7 @@ footer a:hover{color:var(--text)}
 
 <nav>
   <div class="wrap">
-    <a href="#/" class="logo" aria-label="Andrew Iskander — home">Andrew Iskander<b>.</b></a>
+    <div class="brand"><a href="#/" class="logo" aria-label="Andrew Iskander — home">Andrew Iskander<b>.</b></a><div class="clock" aria-label="Local time in Cairo"><span class="t" id="clkT">--<i>:</i>--</span><span class="d"><span id="clkD"></span><span class="city">Cairo, EG</span></span></div></div>
     <button class="burger" aria-expanded="false" aria-controls="menu">Menu</button>
     <ul id="menu">
       <li><a href="#/" data-route="home">Home</a></li>
@@ -454,7 +475,8 @@ const views = {
     <header class="hero"><div class="glow"></div><div class="wrap">
       <div class="hero-top">
         <div class="status mono"><i></i>Available for new projects</div>
-        <div class="avatar"><img src="https://andrewiskander.github.io/images/Untitled%20design.png" alt="Portrait of Andrew Iskander"></div>
+        <div class="lamp" id="lamp"><div class="avatar"><img src="https://andrewiskander.github.io/images/Untitled%20design.png" alt="Portrait of Andrew Iskander"></div>
+          <div class="cord"><svg aria-hidden="true"><path/></svg><button class="knob" aria-pressed="false" aria-label="Pull the cord to turn the light on"></button><span class="hint mono">Pull me</span></div></div>
       </div>
       <h1 class="name"><span class="line"><span>Andrew<span class="slash">/</span></span></span><span class="line"><span>Iskander</span></span></h1>
       <div class="hero-bottom">
@@ -593,6 +615,188 @@ const views = {
     </div></div>` }),
 };
 
+
+/* ---------- pull-cord lamp on the hero portrait ---------- */
+let lampOn = false;
+/* pull-cord switch sound, made with Web Audio (no files to load) */
+const lampSound = (() => {
+  let ac = null;
+  const ctx = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { ac = null; } return ac; };
+  const noise = (a, len) => { const b = a.createBuffer(1, a.sampleRate * len, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3; return b; };
+  // one mechanical click: a short filtered noise burst plus a tiny body knock
+  const click = (a, at, freq, vol) => {
+    const n = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    n.buffer = noise(a, .05); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.4;
+    g.gain.setValueAtTime(vol, at); g.gain.exponentialRampToValueAtTime(.001, at + .05);
+    n.connect(f).connect(g).connect(a.destination); n.start(at);
+    const o = a.createOscillator(), og = a.createGain();
+    o.frequency.setValueAtTime(freq / 18, at); o.frequency.exponentialRampToValueAtTime(60, at + .06);
+    og.gain.setValueAtTime(vol * .5, at); og.gain.exponentialRampToValueAtTime(.001, at + .07);
+    o.connect(og).connect(a.destination); o.start(at); o.stop(at + .08);
+  };
+  return {
+    unlock: ctx,
+    tick(){ const a = ctx(); if (a) click(a, a.currentTime, 2600, .12); },          // the chain catching as you pull
+    flip(on){
+      const a = ctx(); if (!a) return; const t = a.currentTime;
+      click(a, t, on ? 3400 : 2200, .32);                                             // the switch clack
+      if (!on) return;
+      // the bulb: a soft warm hum that flickers with the picture, then a glassy ping
+      const o = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
+      o.type = 'sawtooth'; o.frequency.value = 100; lp.type = 'lowpass'; lp.frequency.value = 420;
+      [[0,0],[.03,.05],[.09,.012],[.18,.06],[.25,.02],[.32,.045],[.9,0]].forEach(([dt, v]) => g.gain.linearRampToValueAtTime(v, t + dt));
+      o.connect(lp).connect(g).connect(a.destination); o.start(t); o.stop(t + .95);
+      const p = a.createOscillator(), pg = a.createGain();
+      p.type = 'sine'; p.frequency.value = 1760;
+      pg.gain.setValueAtTime(0, t + .3); pg.gain.linearRampToValueAtTime(.05, t + .31); pg.gain.exponentialRampToValueAtTime(.001, t + 1.1);
+      p.connect(pg).connect(a.destination); p.start(t + .3); p.stop(t + 1.15);
+    }
+  };
+})();
+function initLamp(){
+  const lamp = $('#lamp', main); if (!lamp) return;
+  const cord = $('.cord', lamp), knob = $('.knob', lamp), path = $('path', lamp);
+  const REST = cord.clientHeight - 54, MAX = REST + 70, PULL = 38;
+  let y = REST, vy = 0, sway = 0, vs = 0, drag = null, raf = 0;
+  const draw = () => {
+    knob.style.setProperty('--y', y + 'px'); cord.style.setProperty('--y', y + 'px');
+    const cx = 20 + sway, mid = y / 2;
+    path.setAttribute('d', `M20 0 Q ${20 + sway * .6} ${mid} ${cx} ${y + 6}`);
+    knob.style.transform = `translate(${sway}px, ${y}px) rotate(${-sway * 1.2}deg)`;
+  };
+  const set = on => {
+    lampOn = on; lamp.classList.toggle('lit', on); knob.setAttribute('aria-pressed', on);
+    knob.setAttribute('aria-label', on ? 'Pull the cord to turn the light off' : 'Pull the cord to turn the light on');
+    if (on && !reduce) { lamp.classList.remove('flicker'); void lamp.offsetWidth; lamp.classList.add('flicker'); }
+  };
+  const spring = () => {
+    cancelAnimationFrame(raf);
+    if (reduce) { y = REST; sway = 0; draw(); return; }
+    (function step(){
+      vy = (vy + (REST - y) * .18) * .78; y += vy;
+      vs = (vs - sway * .12) * .9; sway += vs;
+      draw();
+      if (Math.abs(vy) + Math.abs(REST - y) + Math.abs(vs) + Math.abs(sway) > .05) raf = requestAnimationFrame(step);
+      else { y = REST; sway = 0; draw(); }
+    })();
+  };
+  knob.addEventListener('pointerdown', e => {
+    lampSound.unlock();
+    e.preventDefault(); cancelAnimationFrame(raf);
+    knob.setPointerCapture(e.pointerId);
+    drag = { y0: e.clientY - y, x0: e.clientX, moved: false, ticked: false };
+  });
+  knob.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const ny = Math.max(REST - 10, Math.min(MAX, e.clientY - drag.y0));
+    if (Math.abs(ny - y) > 2) drag.moved = true;
+    if (!drag.ticked && ny - REST >= PULL) { drag.ticked = true; lampSound.tick(); }
+    y = ny; sway = Math.max(-18, Math.min(18, (e.clientX - drag.x0) * .25)); draw();
+  });
+  const release = () => {
+    if (!drag) return;
+    const pulled = y - REST >= PULL, tap = !drag.moved;
+    drag = null;
+    if (pulled || tap) { set(!lampOn); lampSound.flip(lampOn); lamp.classList.add('used'); if (tap && !reduce) { y = REST + PULL; } }
+    vs = (Math.random() - .5) * 6; spring();
+  };
+  knob.addEventListener('pointerup', release);
+  knob.addEventListener('pointercancel', () => { drag = null; spring(); });
+  knob.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault(); set(!lampOn); lampSound.flip(lampOn); lamp.classList.add('used'); y = REST + PULL; vs = 3; spring();
+    }
+  });
+  set(lampOn); if (lampOn) lamp.classList.remove('flicker');
+  draw();
+}
+
+
+/* ---------- background: dust in the dark, lit by a torch at the cursor and by the lamp ---------- */
+const BG = (function(){
+  const cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  let W, H, dpr, mode, state = {};
+  const P = { x: innerWidth * .7, y: innerHeight * .35, tx: innerWidth * .7, ty: innerHeight * .35, active: false };
+  let t = 0, last = 0;
+  const lampRect = () => {
+    const av = lampOn && document.querySelector('#lamp .avatar'); if (!av) return null;
+    const r = av.getBoundingClientRect(); if (r.bottom < 0 || r.top > H) return null;
+    return { x: r.left + r.width / 2, y: r.top + r.height / 2, r: r.width / 2 };
+  };
+
+  const scenes = {
+    /* dust in the dark: a torch follows the cursor; the lit lamp throws its own warm light */
+    dust: {
+      init(){ const n = Math.round(W * H / 2600); state.p = [];
+        for (let i = 0; i < n; i++) state.p.push({ x: Math.random() * W, y: Math.random() * H, z: Math.random(), s: Math.random() * 6.28 }); },
+      draw(L){
+        // the torch beam itself
+        let g = ctx.createRadialGradient(P.x, P.y, 0, P.x, P.y, 340);
+        g.addColorStop(0, 'rgba(255,214,170,.07)'); g.addColorStop(1, 'rgba(255,214,170,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        if (L) { g = ctx.createRadialGradient(L.x, L.y, L.r, L.x, L.y, L.r * 4); g.addColorStop(0, 'rgba(255,160,80,.10)'); g.addColorStop(1, 'rgba(255,160,80,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+        for (const p of state.p) {
+          if (!reduce) {
+            p.s += .01; p.x += Math.sin(p.s + p.z * 9) * .15 + (p.z - .5) * .12; p.y += Math.cos(p.s * .7 + p.z * 5) * .12 - .06 - p.z * .1;
+            const dx = p.x - P.x, dy = p.y - P.y, d2 = dx * dx + dy * dy;
+            if (d2 < 9000) { const f = (1 - d2 / 9000) * 1.4; p.x += dx / Math.sqrt(d2 + 1) * f; p.y += dy / Math.sqrt(d2 + 1) * f; }
+            if (p.y < -5) p.y = H + 5; if (p.x < -5) p.x = W + 5; if (p.x > W + 5) p.x = -5;
+          }
+          const d = Math.hypot(p.x - P.x, p.y - P.y), k = Math.max(0, 1 - d / 320) ** 1.6;
+          let w = 0; if (L) w = Math.max(0, 1 - Math.hypot(p.x - L.x, p.y - L.y) / (L.r * 4)) ** 1.4;
+          const a = .05 + p.z * .07 + k * .85 + w * .8; if (a < .06) continue;
+          const r = (.5 + p.z * 1.3) * (1 + k * .6);
+          ctx.fillStyle = w > k ? `rgba(255,${190 - w * 40 | 0},${120 - w * 50 | 0},${a})` : `rgba(255,${235 - k * 60 | 0},${225 - k * 110 | 0},${a})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.2832); ctx.fill();
+        }
+      }
+    }
+  };
+
+  function size(){
+    dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    state = {}; scenes[mode].init();
+  }
+  function set(m){ if (!scenes[m]) return; mode = m; document.documentElement.dataset.bg = m; size(); }
+  let lw = innerWidth; // phones fire resize when the address bar hides: keep the dust unless the width changes
+  addEventListener('resize', () => { if (innerWidth !== lw) { lw = innerWidth; size(); } else { H = innerHeight; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); } });
+  addEventListener('pointermove', e => { P.tx = e.clientX; P.ty = e.clientY; P.active = true; }, { passive: true });
+  document.addEventListener('pointerleave', () => P.active = false);
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (document.hidden) return;
+    if (now - last < 12) return; last = now; // cap ~60fps on 120Hz screens
+    if (!reduce) {
+      t += .016;
+      if (!P.active) { P.tx = W * (.5 + .32 * Math.sin(t * .33)); P.ty = H * (.4 + .25 * Math.sin(t * .52 + 1)); }
+      P.x += (P.tx - P.x) * .1; P.y += (P.ty - P.y) * .1;
+    }
+    ctx.clearRect(0, 0, W, H);
+    scenes[mode].draw(lampRect());
+  }
+  set('dust');
+  requestAnimationFrame(frame);
+  return { set, modes: Object.keys(scenes), get mode(){ return mode; } };
+})();
+
+
+
+
+/* ---------- nav clock (Cairo time) ---------- */
+(function clock(){
+  const T = document.getElementById('clkT'), D = document.getElementById('clkD'); if (!T) return;
+  const tf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hour12: false });
+  const df = new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+  function tick(){
+    const now = new Date(), [h, m] = tf.format(now).split(':');
+    T.innerHTML = `${h}<i>:</i>${m}`;
+    D.textContent = df.format(now).replace(',', '');
+    setTimeout(tick, 60000 - now.getSeconds() * 1000 - now.getMilliseconds() + 20);
+  }
+  tick();
+})();
+
 /* ---------- router ---------- */
 function parse(){
   const raw = location.hash.replace(/^#\/?/, '');
@@ -665,6 +869,7 @@ function enhance(){
   }), {threshold:.15});
   $$('.reveal', main).forEach(el => io.observe(el));
   if ($('#copyEmail')) $('#copyEmail').onclick = () => navigator.clipboard.writeText(EMAIL).then(()=>toast('Email copied'), ()=>toast(EMAIL));
+  initLamp();
   clearTimeout(typedTimer);
   const t = $('#typed');
   if (t) {
